@@ -20,4 +20,4 @@ my corner of the internet. plain html, css and js, no build step. a github actio
 - the action uses the `GH_STATS_TOKEN` secret if it's set, otherwise the default `GITHUB_TOKEN`
 - after a gym session, add its date (`yyyy-mm-dd`) to `"gym"` in `life/data.json`: it shows as a green square on the year graph under lifting
 - no need to bump the `?v=` on `home.css` / `home.js` / `life.css` / `life.js`: the deploy sets it to the commit
-- to update the resume, just replace `gnan-reddy-bobba-resume.pdf`: the deploy gives its link a new `?v=` whenever the pdf changes, so no one gets a cached copy
+- to update the resume, just replace `Gnan_Reddy_Bobba.pdf` (same name): the deploy gives its link a new `?v=` whenever the pdf changes, so no one gets a cached copy
