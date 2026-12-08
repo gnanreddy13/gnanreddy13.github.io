@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -45,4 +45,11 @@ jobs:
         with:
           path: .
       - id: deployment
+        continue-on-error: true   # github sometimes can't find the just-uploaded artifact; the retry below handles it
+        uses: actions/deploy-pages@v4
+      - name: wait before retrying
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: retry   # same run, same single artifact: never re-run a failed run from the ui (it uploads a duplicate)
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
